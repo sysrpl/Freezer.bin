@@ -1,0 +1,4 @@
+#!/bin/bash
+
+cd /home/gigauser/Applications/rider/bin/
+./rider.sh

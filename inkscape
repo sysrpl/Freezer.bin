@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /home/gigauser/Applications
+./Inkscape-ebf0e94-x86_64.AppImage "$@"

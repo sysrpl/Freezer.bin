@@ -1,0 +1,29 @@
+#!/bin/bash
+
+d=0.25
+
+while true
+do
+	sleep $d
+	xdotool key 1
+	sleep $d
+	xdotool key 2
+	sleep $d
+	xdotool key 3
+	sleep $d
+	xdotool key 4
+	sleep $d
+	xdotool key 5
+	sleep $d
+	xdotool key 1
+	sleep $d
+	xdotool key 2
+	sleep $d
+	xdotool key 3
+	sleep $d
+	xdotool key 4
+	sleep $d
+	xdotool key 5
+	sleep $d
+	xdotool key r
+done

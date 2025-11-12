@@ -1,0 +1,15 @@
+#!/bin/bash
+
+tmux kill-session -t lazarus
+tmux kill-session -t files
+tmux kill-session -t toast
+tmux kill-session -t watch
+
+sleep 5
+
+tmux new-session -d -s lazarus 'bash -c "cd /home/gigauser/Development/Dotnet/Websites/Core/www.getlazarus.org && dotnet run --urls=http://0.0.0.0:9001/"'
+tmux new-session -d -s files 'bash -c "cd /home/gigauser/Development/Dotnet/Websites/Core/files.codebot.org && dotnet run --urls=http://0.0.0.0:9004/"'
+tmux new-session -d -s toast 'bash -c "cd /home/gigauser/Development/Dotnet/Websites/Core/toast.codebot.org && dotnet run --urls=http://0.0.0.0:9005/"'
+tmux new-session -d -s watch 'bash -c "/home/gigauser/Development/Websites/copychanges"'
+
+VBoxManage startvm win2k --type headless

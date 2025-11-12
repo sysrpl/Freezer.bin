@@ -1,0 +1,6 @@
+#!/bin/bash
+sudo xboxdrv -c /home/gigauser/bin/warblade-xbox.conf --autofire X=10 --detach-kernel-driver &
+#xrandr --size 1280x720
+WINEPREFIX=~/Games/path-of-exile/ wine "/home/gigauser/Games/path-of-exile/drive_c/Program Files (x86)/Warblade/warblade.exe"
+#xrandr --size 1920x1080
+sudo /home/gigauser/bin/killit xboxdrv

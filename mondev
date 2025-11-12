@@ -1,0 +1,5 @@
+#!/bin/bash
+
+cd /home/gigauser/Development/Monodevelop/monodevelop.6
+make run
+

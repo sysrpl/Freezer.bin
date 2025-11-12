@@ -1,0 +1,20 @@
+#!/bin/bash
+
+read -p "Enter your backup to github repository name: " repo_name
+
+git init
+cat > .gitignore << 'EOF'
+**/.git
+**/.git/
+**/.git.backup
+**/.git.backup/
+**/bin/
+**/obj/
+bin/
+obj/
+EOF
+find . -mindepth 2 -name ".git" -type d | while read dir; do mv "$dir" "$dir.backup"; done
+git add .
+git commit -m "Initial commit"
+find . -mindepth 2 -name ".git.backup" -type d | while read dir; do mv "$dir" "${dir%.backup}"; done
+gh repo create "$repo_name" --public --source=. --remote=origin --push

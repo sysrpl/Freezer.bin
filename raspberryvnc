@@ -1,0 +1,6 @@
+#!/bin/bash
+
+ssh pi@raspberry 'sudo service lightdm start'
+$HOME/bin/VNC-Viewer-6.1.1-Linux-x64 -useaddressbook raspberry &
+sleep  2
+wmctrl -F -c 'VNC Viewer'

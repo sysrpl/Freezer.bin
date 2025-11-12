@@ -1,0 +1,10 @@
+#!/bin/bash
+
+if [ -n "$1" ]
+then
+
+grep -ir --include "*.pas" --include "*.pp" --include "*.inc" $1 $HOME/Development/Base/lazarus/lcl/
+	
+else
+	echo "Please provide a search term"
+fi

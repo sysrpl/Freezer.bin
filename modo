@@ -1,0 +1,4 @@
+#!/bin/bash
+cd /home/gigauser/Applications/Modo14.2v2
+./modo
+

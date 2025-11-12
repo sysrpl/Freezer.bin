@@ -1,0 +1,2 @@
+#!/bin/bash
+aws s3 rm s3://cache.getlazarus.org/images/desktop/ --recursive

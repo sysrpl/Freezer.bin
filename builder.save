@@ -1,0 +1,5 @@
+#!/bin/bash
+FOLDER=${PWD##*/}
+mkdir -p /home/pi/tmp/'$FOLDER
+rsync -r ./* $HOME/media/pi/tmp/$FOLDER/
+$HOME/media/pi/tmp/$FOLDER/

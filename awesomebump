@@ -1,0 +1,3 @@
+#~/bin.bash
+cd ~/Applications/AwesomeBumpV5.1Bin64Ubuntu18.04
+./RunAwesomeBumpGL330.sh

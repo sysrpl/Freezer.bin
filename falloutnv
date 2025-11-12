@@ -1,0 +1,3 @@
+#!/bin/bash
+cd "/home/gigauser/.steam/debian-installation/steamapps/compatdata/377160/pfx/drive_c/GOG Games/Fallout New Vegas"
+WINEPREFIX=/home/gigauser/.steam/debian-installation/steamapps/compatdata/377160/pfx/ wine "/home/gigauser/.steam/debian-installation/steamapps/compatdata/377160/pfx/drive_c/GOG Games/Fallout New Vegas/FalloutNVLauncher.exe"

@@ -1,0 +1,2 @@
+#!/bin/bash
+ssh -D 1090 -f -C -q -N -p 22 amazon3

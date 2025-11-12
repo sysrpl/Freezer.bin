@@ -1,0 +1,4 @@
+#!/bin/bash
+
+s3fs cache.getlazarus.org /home/gigauser/mount/cache.getlazarus.org -o noatime -o allow_other -o uid=1000 -o gid=1000 -o use_cache=/tmp -o default_acl=public-read-write -o passwd_file=/home/gigauser/.fuse/passwd
+s3fs cache.codebot.org /home/gigauser/mount/cache.codebot.org -o noatime -o allow_other -o uid=1000 -o gid=1000 -o use_cache=/tmp -o default_acl=public-read-write -o passwd_file=/home/gigauser/.fuse/passwd

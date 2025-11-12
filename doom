@@ -1,0 +1,4 @@
+#!/bin/bash
+
+cd ~/Applications/gzdoom
+./gzdoom /home/gigauser/Applications/gzdoom/cheello_voxels.zip

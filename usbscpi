@@ -1,0 +1,20 @@
+#!/usr/bin/python3
+
+# require usb and pyvisa modules
+import usb
+import pyvisa
+
+# request the resource manager
+manager = pyvisa.ResourceManager()
+
+# get the first device
+device = manager.list_resources()[0];
+print("the first usb visa device is: " + device)
+# on my system the above returns USB0::62700::60986::SDS10PA4150186::0::INSTR
+
+# acquire and instrument based on its identifier
+instrument = manager.open_resource(device)
+
+# run the scpi query for device identification
+print("it identifies as: " + instrument.query("*IDN?"))
+# on my system the above returns *IDN SIGLENT,SDS1052DL,SDS10PA4150186,5.06.02.19

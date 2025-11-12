@@ -1,0 +1,8 @@
+#!/bin/bash
+DIR=`pwd`
+APP=${PWD##*/} 
+rm -rf ~/media/raspberry/tmp/$APP/*
+mkdir 
+cp -r ~/media/raspberry/tmp/$APPbin/Debug/netcoreapp3.1/* ~/media/raspberry/tmp/
+notify-send "Deployed $DIR"
+

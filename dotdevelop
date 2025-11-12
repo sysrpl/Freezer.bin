@@ -1,0 +1,4 @@
+#!/bin/bash
+
+cd /home/gigauser/Applications/dotdevelop/main/build/bin
+MONODEVELOP_LOCALE_PATH="/home/gigauser/Applications/dotdevelop/main/build/locale"  UBUNTU_MENUPROXY=0 LIBOVERLAY_SCROLLBAR=0 mono MonoDevelop.exe --no-redirect

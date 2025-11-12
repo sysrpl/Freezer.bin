@@ -1,0 +1,24 @@
+#!/bin/bash
+
+if [ -n "$1" ]
+then
+
+	if [ ! -f $1 ]
+	then
+		echo "Image file '$1' not found"
+		exit 1
+	fi
+
+	filename=$(basename $1)
+	aws s3 cp $1 "s3://cache.getlazarus.org/images/$filename" --acl public-read 2> /dev/null
+	
+	if [ $? -eq 0 ]
+	then
+		echo "Image copied to http://cache.getlazarus.org/images/$filename"
+	else
+		echo "Image failed to copy"
+	fi
+	
+else
+	echo "Please provide an image file name"
+fi

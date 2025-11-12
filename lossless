@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# try h264_nvenc
+
+# ffmpeg -f x11grab -s 1920x1080 -i :0.0 -framerate 30 -c:v libx264 -crf 0 -preset:v ultrafast out.mp4
+# ffmpeg -f x11grab -s 1920x1080 -i :0.0 -framerate 30 -c:v h264_nvenc -profile:v high -level 4.2 -b:v 200k  out.mp4
+ffmpeg -f x11grab -s 1920x1080 -i :0.0 -framerate 30 -c:v h264_nvenc -profile:v high -level 4.2 -crf 21 -maxrate 1000k -bufsize 2000k  out.mp4
+
+

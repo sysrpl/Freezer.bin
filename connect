@@ -1,0 +1,2 @@
+#!/bin/bash
+sshfs pi3:/home/pi $HOME/media/raspberry

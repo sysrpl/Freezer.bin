@@ -1,0 +1,2 @@
+sudo ntfsfix /dev/sdb2
+sudo mount -t ntfs-3g -o remove_hiberfile /dev/sdb2 /media/ntfsdrive

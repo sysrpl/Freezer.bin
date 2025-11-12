@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# the first argument $1 is the volume level e.g. 60 = 60%
+
+level=$(awk -v var=$1 "BEGIN {printf \"%.0f\n\", var/100*65535}")
+echo "Setting microphone volume to $1%"
+
+# pacmd list-sources | grep -e 'index:' -e device.string -e 'name:'
+
+while sleep 0.1; do pacmd set-source-volume alsa_input.usb-DCMT_Technology_USB_Condenser_Microphone_214b206000000178-00.multichannel-input.echo-cancel $level; done

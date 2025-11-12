@@ -1,0 +1,3 @@
+#!/bin/bash
+cd "/home/gigauser/Games/path-of-exile/drive_c/Program Files (x86)/Rayman Legends/"
+WINEPREFIX=/home/gigauser/Games/path-of-exile/ wine "/home/gigauser/Games/path-of-exile/drive_c/Program Files (x86)/Rayman Legends/Rayman Legends.exe"

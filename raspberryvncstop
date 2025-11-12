@@ -1,0 +1,3 @@
+#!/bin/bash
+ssh pi@raspberry 'sudo service lightdm stop'
+wmctrl -c 'VNC Viewer'

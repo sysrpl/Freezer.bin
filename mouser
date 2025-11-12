@@ -1,0 +1,9 @@
+#!/bin/bash
+
+while [ : ]
+do
+	xinput set-prop 9 "Device Enabled" 1
+    sleep 2
+	xinput set-prop 9 "Device Enabled" 0
+    sleep 2
+done

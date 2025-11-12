@@ -1,0 +1,4 @@
+#! /bin/bash
+# notify-send --hint=int:transient:1 -i $icon "Mic switched: $state"
+
+pactl set-source-mute @DEFAULT_SOURCE@ toggle

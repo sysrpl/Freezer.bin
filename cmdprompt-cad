@@ -1,0 +1,2 @@
+#!/bin/bash
+WINEPREFIX=/home/gigauser/Games/cad wine wineconsole

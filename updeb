@@ -1,0 +1,24 @@
+#!/bin/bash
+
+if [ -n "$1" ]
+then
+
+	if [ ! -f $1 ]
+	then
+		echo "Deb file '$1' not found"
+		exit 1
+	fi
+
+	filename=$(basename $1)
+	aws s3 cp $1 "s3://cache.getlazarus.org/debs/$filename" --acl public-read 2> /dev/null
+	
+	if [ $? -eq 0 ]
+	then
+		echo "Deb copied to http://cache.getlazarus.org/debs/$filename"
+	else
+		echo "Deb failed to copy"
+	fi
+	
+else
+	echo "Please provide an deb file name"
+fi

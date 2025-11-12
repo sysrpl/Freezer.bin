@@ -1,0 +1,2 @@
+#!/bin/bash
+WINEARCH=win64 WINEPREFIX=~/.steam/debian-installation/steamapps/compatdata/1174180/pfx/ wine wineconsole

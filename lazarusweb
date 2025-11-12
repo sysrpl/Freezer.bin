@@ -1,0 +1,3 @@
+#!/bin/bash
+
+xsp4 --port 9001 --root /home/gigauser/Development/Dotnet/Websites/www.getlazarus.org

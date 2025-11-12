@@ -1,0 +1,8 @@
+#!/bin/bash
+
+if [ "$#" -ne 1 ] ; then
+  echo "Invalidate cache.getlazarus.org"
+  echo "Usage: invalidate \"/path/to/*.ext\""
+else
+  aws cloudfront create-invalidation --distribution-id E2CIR62H5EJNLJ --paths "$1"
+fi

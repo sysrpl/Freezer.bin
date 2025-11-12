@@ -1,0 +1,5 @@
+#!/bin/bash
+# the first argument $1 is the volume level e.g. 60 = 60%
+
+killit mic-volume
+mic-volume $1 &

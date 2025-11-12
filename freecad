@@ -1,0 +1,4 @@
+#!/bin/bash
+cd ~/Applications
+./FreeCAD_1.0.0-conda-Linux-x86_64-py311.AppImage
+

@@ -1,0 +1,9 @@
+#!/bin/bash
+cd /home/gigauser/Pictures/Wallpapers
+
+while :
+do
+	wallpaper=`find "$(pwd)" -maxdepth 1 -name "*jpg"  | shuf -n 1`
+	gsettings set org.gnome.desktop.background picture-uri "file://"$wallpaper
+	sleep 5m
+done

@@ -1,0 +1,6 @@
+#!/bin/bash
+echo "Restarting microphone loop back"
+pacmd unload-module module-loopback
+sleep 2
+echo "Setting microphone loop back to HMDI output"
+pacmd load-module module-loopback sink=alsa_output.pci-0000_01_00.1.hdmi-stereo

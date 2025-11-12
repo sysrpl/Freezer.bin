@@ -1,0 +1,5 @@
+#!/bin/bash
+sudo xboxdrv -c /home/gigauser/bin/pinball-xbox.conf --detach-kernel-driver &
+cd "/home/gigauser/Games/path-of-exile/drive_c/GOG Games/Pinball HD Collection/"
+WINEPREFIX=/home/gigauser/Games/path-of-exile/ wine PinballHDCollection.exe
+sudo /home/gigauser/bin/killit xboxdrv

@@ -1,0 +1,6 @@
+#!/bin/bash
+
+cp -a ~/bin/templates/vscode/* .
+cp -a ~/bin/templates/vscode/.vscode .
+git clone git@github.com:sysrpl/botscript.git libs/codebot
+echo "vscode project initialized"

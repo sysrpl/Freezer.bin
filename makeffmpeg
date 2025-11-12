@@ -1,0 +1,85 @@
+#!/bin/bash
+
+# from https://trac.ffmpeg.org/wiki/CompilationGuide/Ubuntu
+# see also https://developer.nvidia.com/ffmpeg
+# check for nvenc using ffmpeg -encoders 2>/dev/null | grep nvenc
+
+# example usage
+# 16x9 scales
+# 720x405
+# 800x450
+# 1280x720
+# 1920x1080
+# ffmpeg -i <inputfile> -r 30 -s 800x450 -c:v h264_nvenc -profile:v high -level 4.1 -b:v 1M -c:a aac -b:a 128k -movflags +faststart -f mp4 <outputfile>
+
+## ffmpeg -i 2017-07-16 12-09-29.mp4 -r 30 -s 1280x720 -c:v h264_nvenc -profile:v high -level 4.1 -b:v 1M -c:a aac -b:a 128k -movflags +faststart -f mp4 <outputfile>
+# or without scaling
+# ffmpeg -hwaccel cuvid -c:v h264_cuvid -i <inputfile> -r 30 -c:v h264_nvenc -profile:v high -level 4.1 -b:v 1M -c:a aac -b:a 128k -movflags +faststart -f mp4 <outputfile>
+# 2 pass
+# ffmpeg -i <inputfile> -c:v h264_nvenc -profile:v high -level 4.1 -b:v 1M -c:a aac -b:a 128k -pass 1 -f mp4 /dev/null
+# ffmpeg -i <inputfile> -c:v h264_nvenc -profile:v high -level 4.1 -b:v 1M -c:a aac -b:a 128k -pass 2 -movflags +faststart -f mp4 <outputfile>
+# constant rate factor
+# ffmpeg -i <inputfile> -c:v h264_nvenc -profile:v high -level 4.1 -crf 23 -maxrate 1M -bufsize 2M -c:a aac -b:a 128k -pass 2 -movflags +faststart -f mp4 <outputfile>
+
+## set a title -metadata title="my title"
+
+# list.txt several lines like file '/home/gigauser/Videos/mars.mp4'
+# ffmpeg -f concat -safe 0  -i list.txt -c copy test.mp4
+
+# see also https://www.ostechnix.com/20-ffmpeg-commands-beginners/
+
+rm -rf $HOME/bin/vod
+mkdir $HOME/bin/vod
+export PATH=$HOME/bin/vod:$PATH
+rm -rf $HOME/ffmpeg_build
+rm -rf $HOME/ffmpeg_sources
+mkdir $HOME/ffmpeg_build
+mkdir $HOME/ffmpeg_sources
+
+cd $HOME/ffmpeg_sources
+wget http://www.nasm.us/pub/nasm/releasebuilds/2.13.01/nasm-2.13.01.tar.bz2
+tar xjvf nasm-2.13.01.tar.bz2
+cd nasm-2.13.01
+./autogen.sh
+./configure --prefix="$HOME/ffmpeg_build" --bindir="$HOME/bin/vod"
+make
+make install
+
+cd ~/ffmpeg_sources
+hg clone https://bitbucket.org/multicoreware/x265
+cd ~/ffmpeg_sources/x265/build/linux
+cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX="$HOME/ffmpeg_build" -DENABLE_SHARED:bool=off ../../source
+make
+make install
+
+cd $HOME/ffmpeg_sources
+wget http://ffmpeg.org/releases/ffmpeg-snapshot.tar.bz2
+tar xjvf ffmpeg-snapshot.tar.bz2
+cd ffmpeg
+PKG_CONFIG_PATH="$HOME/ffmpeg_build/lib/pkgconfig" ./configure \
+  --prefix="$HOME/ffmpeg_build" \
+  --pkg-config-flags="--static" \
+  --extra-cflags="-I$HOME/ffmpeg_build/include" \
+  --extra-ldflags="-L$HOME/ffmpeg_build/lib" \
+  --bindir="$HOME/bin/vod" \
+  --enable-gpl \
+  --enable-libass \
+  --enable-libfdk-aac \
+  --enable-libfreetype \
+  --enable-libmp3lame \
+  --enable-libopus \
+  --enable-libtheora \
+  --enable-libvorbis \
+  --enable-libvpx \
+  --enable-libx264 \
+  --enable-libx265 \
+  --enable-nonfree \
+  --enable-libnpp  
+ and --enable-cuda  
+make
+make install
+hash -r
+
+
+./configure --enable-cuda --enable-cuvid --enable-nvenc --enable-nonfree --enable-libnpp 
+--extra-cflags=-I/usr/local/cuda/include --extra-ldflags=-L/usr/local/cuda/lib64

@@ -1,0 +1,23 @@
+#!/bin/bash
+
+if [ -z "$1" ];  then
+    echo "Usage: searchcs <pattern> [-list] <searchpath>"
+    exit 1
+fi
+
+for DIR; do true; done
+
+if [ -d $DIR ]; then
+    :
+else
+    echo "No directory specified"
+    exit 1;
+fi
+
+OPTIONS="-irl"
+
+if [ "$2" == "-list" ];  then
+    OPTIONS="-ir"
+fi
+
+grep "$OPTIONS" -e $1 --include "*.cs" "$DIR"

@@ -1,0 +1,8 @@
+#!/bin/bash
+
+if [ -f "$1" ]; then
+	ldd $1 | awk '{print $3}' | sort | awk '/^\/usr\/lib\//' | xargs dpkg -S 
+else 
+    echo "$1 does not exist."
+fi
+

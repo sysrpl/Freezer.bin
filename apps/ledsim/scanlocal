@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""
+Network scanner that finds devices with port 9009 open and sends HTTP requests.
+"""
+
+import socket
+import requests
+import ipaddress
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import netifaces
+
+def get_local_ip():
+    """Get the local IP address of this machine."""
+    try:
+        # Get default gateway interface
+        gateways = netifaces.gateways()
+        default_interface = gateways['default'][netifaces.AF_INET][1]
+        
+        # Get IP address of that interface
+        addrs = netifaces.ifaddresses(default_interface)
+        ip = addrs[netifaces.AF_INET][0]['addr']
+        return ip
+    except:
+        # Fallback method
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            s.connect(("8.8.8.8", 80))
+            ip = s.getsockname()[0]
+        finally:
+            s.close()
+        return ip
+
+def get_network_range():
+    """Get the network range based on local IP."""
+    local_ip = get_local_ip()
+    # Assume /24 subnet (common for home networks)
+    network = ipaddress.IPv4Network(f"{local_ip}/24", strict=False)
+    return network
+
+def check_port(ip, port=9009, timeout=1):
+    """Check if a specific port is open on the given IP."""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(timeout)
+        result = sock.connect_ex((str(ip), port))
+        sock.close()
+        return result == 0
+    except:
+        return False
+
+def send_connect_request(target_ip, my_ip):
+    """Send HTTP request to the target IP."""
+    url = f"http://{target_ip}:9009/?action=connect&host={my_ip}"
+    try:
+        response = requests.get(url, timeout=5)
+        return {
+            'success': True,
+            'status_code': response.status_code,
+            'response': response.text[:200]  # First 200 chars
+        }
+    except requests.exceptions.RequestException as e:
+        return {
+            'success': False,
+            'error': str(e)
+        }
+
+def scan_network():
+    """Main function to scan network and send requests."""
+    print("Getting local IP address...", flush=True)
+    my_ip = get_local_ip()
+    print(f"Local IP: {my_ip}", flush=True)
+    
+    print("\nGetting network range...", flush=True)
+    network = get_network_range()
+    print(f"Scanning network: {network}", flush=True)
+    
+    print(f"\nScanning for open port 9009...", flush=True)
+    hosts_with_open_port = []
+    
+    # Scan network with threading for speed
+    with ThreadPoolExecutor(max_workers=50) as executor:
+        future_to_ip = {
+            executor.submit(check_port, ip): ip 
+            for ip in network.hosts()
+        }
+        
+        for future in as_completed(future_to_ip):
+            ip = future_to_ip[future]
+            try:
+                if future.result():
+                    print(f"  [+] Found open port on {ip}", flush=True)
+                    hosts_with_open_port.append(str(ip))
+            except Exception as e:
+                pass
+    
+    print(f"\nFound {len(hosts_with_open_port)} host(s) with port 9009 open")
+    
+    # Send HTTP requests to found hosts
+    if hosts_with_open_port:
+        print("\nSending HTTP requests...", flush=True)
+        for target_ip in hosts_with_open_port:
+            print(f"\n  Sending request to {target_ip}...")
+            result = send_connect_request(target_ip, my_ip)
+            
+            if result['success']:
+                print(f"    ✓ Success! Status: {result['status_code']}", flush=True)
+                print(f"    Response: {result['response']}", flush=True)
+            else:
+                print(f"    ✗ Failed: {result['error']}", flush=True)
+    else:
+        print("\nNo hosts found with port 9009 open.", flush=True)
+
+if __name__ == "__main__":
+    try:
+        scan_network()
+    except KeyboardInterrupt:
+        print("\n\nScan interrupted by user.", flush=True)
+    except Exception as e:
+        print(f"\nError: {e}", flush=True)
